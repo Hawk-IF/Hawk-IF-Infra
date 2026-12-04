@@ -1,19 +1,61 @@
-# Identificação do projeto
+# --- Infraestrutura e Docker ---
 project_name = "HawkIF"
 environment  = "development"
+nginx_port   = 8080
 
-# Instalação do Docker
+backend_image_docker  = "hawkif/backend-development:0.0.1"
+frontend_image_docker = "hawkif/frontend-development:0.0.1"
+
+# Deixe como null em produção ou informe o caminho absoluto local para hot-reloading
+backend_path_volume_hot_reloading  = null
+frontend_path_volume_hot_reloading = null
+
+
+
+# --- Aplicação ---
+debug      = true
+secret_key = "troque-por-uma-chave-secreta-forte-aqui"
+cors_allowed_origins = [
+  "http://localhost:5173",
+  "http://hawkif.localhost:8080"
+]
+
+
+
+# --- Dependências ---
 install_docker         = false
 install_docker_buildx  = false
 install_docker_compose = false
 
-# PostgreSQL
-postgres_db       = "hawkif_db"
-postgres_user     = "postgres"
-postgres_password = "admin"
 
-# Redis
-redis_password = "admin"
 
-# Nginx
-nginx_port = 8080
+# --- JWT ---
+jwt_secret_key              = "troque-por-outra-chave-secreta-jwt-aqui"
+jwt_algorithm               = "HS256"
+access_token_expire_minutes = 30
+refresh_token_expire_days   = 7
+
+
+
+# --- Banco de Dados (Postgres) ---
+postgres_db       = "hawk_if_db"
+postgres_user     = "hawk_admin"
+postgres_password = "troque-por-uma-senha-segura-postgres"
+postgres_server   = "database"
+postgres_port     = 5432
+
+
+
+# --- Redis e Celery ---
+redis_host            = "redis"
+redis_port            = 6379
+redis_db              = 0
+redis_password        = "troque-por-uma-senha-segura-redis"
+celery_broker_url     = "redis://:troque-por-uma-senha-segura-redis@redis:6379/1"
+celery_result_backend = "redis://:troque-por-uma-senha-segura-redis@redis:6379/2"
+
+
+
+# --- Web ---
+vite_api_url     = "http://api.hawkif.localhost:8080"
+vite_api_timeout = 10000

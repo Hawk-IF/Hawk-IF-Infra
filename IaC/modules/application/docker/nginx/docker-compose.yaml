@@ -2,7 +2,11 @@ name: ${PROJECT_PREFIX:-HawkIF}
 
 networks:
   Backend-Gateway-Net:
-    name: Hawk-IF-Backend-Gateway-Net
+    name: ${BACKEND_GATEWAY_NETWORK:?BACKEND_GATEWAY_NETWORK não definida}
+    external: true
+
+  Frontend-Gateway-Net:
+    name: ${FRONTEND_GATEWAY_NETWORK:?FRONTEND_GATEWAY_NETWORK não definida}
     external: true
 
 configs:
@@ -36,3 +40,4 @@ services:
 
     networks:
       - Backend-Gateway-Net
+      - Frontend-Gateway-Net

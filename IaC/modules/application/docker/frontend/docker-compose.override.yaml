@@ -1,0 +1,6 @@
+name: ${PROJECT_PREFIX:-HawkIF}
+
+services:
+  web:
+    volumes:
+      - ${FRONTEND_PATH_VOLUME_HOT_RELOADING:?FRONTEND_PATH_VOLUME_HOT_RELOADING não definida}/src:/app/src:ro

@@ -11,13 +11,24 @@ DOCKER_DIR="$(realpath "$SCRIPT_DIR/../docker")"
 
 destroy_service() {
   local service="$1"
+  local compose_files=("-f" "$DOCKER_DIR/$service/docker-compose.yaml")
+
+  if [[ "$service" == "backend" && -n "${BACKEND_PATH_VOLUME_HOT_RELOADING:-}" ]]; then
+    compose_files+=("-f" "$DOCKER_DIR/$service/docker-compose.override.yaml")
+  fi
+
+  if [[ "$service" == "frontend" && -n "${FRONTEND_PATH_VOLUME_HOT_RELOADING:-}" ]]; then
+    compose_files+=("-f" "$DOCKER_DIR/$service/docker-compose.override.yaml")
+  fi
 
   docker compose \
     --env-file "$ENV_FILE_DOCKER_RESOURCES_PATH" \
-    -f "$DOCKER_DIR/$service/docker-compose.yaml" \
-    down
+    "${compose_files[@]}" \
+    down --remove-orphans
 }
 
+destroy_service frontend
+destroy_service backend
 destroy_service redis
 destroy_service database
 destroy_service nginx

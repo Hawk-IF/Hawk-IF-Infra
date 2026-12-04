@@ -2,12 +2,12 @@ name: ${PROJECT_PREFIX:-HawkIF}
 
 networks:
   Backend-Net:
-    name: ${BACKEND_NETWORK}
+    name: ${BACKEND_NETWORK:?BACKEND_NETWORK não definida}
     external: true
 
 volumes:
   Postgres-Data:
-    name: ${DATABASE_VOLUME}
+    name: ${DATABASE_VOLUME:?DATABASE_VOLUME não definida}
     external: true
   
 

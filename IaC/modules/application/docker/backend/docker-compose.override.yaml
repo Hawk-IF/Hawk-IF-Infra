@@ -1,0 +1,10 @@
+name: ${PROJECT_PREFIX:-HawkIF}
+
+services:
+  migrate:
+    volumes:
+      - ${BACKEND_PATH_VOLUME_HOT_RELOADING:?BACKEND_PATH_VOLUME_HOT_RELOADING não definida}/api:/app/api:ro
+
+  api:
+    volumes:
+      - ${BACKEND_PATH_VOLUME_HOT_RELOADING:?BACKEND_PATH_VOLUME_HOT_RELOADING não definida}/api:/app/api:ro

@@ -1,1 +1,37 @@
 name: ${PROJECT_PREFIX:-HawkIF}
+
+networks:
+  Frontend-Gateway-Net:
+    name: ${FRONTEND_GATEWAY_NETWORK:?FRONTEND_GATEWAY_NETWORK não definida}
+    external: true
+
+services:
+
+  web:
+    image: ${FRONTEND_IMAGE_DOCKER:?FRONTEND_IMAGE_DOCKER não definida}
+
+    user: 10001:10001
+
+    mem_limit: 2048m
+    mem_reservation: 256m
+    pids_limit: 256
+
+    environment:
+      - ENVIRONMENT=${ENVIRONMENT:?ENVIRONMENT não definida}
+      - VITE_API_URL=${VITE_API_URL:?VITE_API_URL não definida}
+      - VITE_API_TIMEOUT=${VITE_API_TIMEOUT:-10000}
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: [ "CMD", "node", "-e", "fetch('http://127.0.0.1:5173/').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))" ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+    expose:
+      - "5173"
+
+    networks:
+      - Frontend-Gateway-Net
