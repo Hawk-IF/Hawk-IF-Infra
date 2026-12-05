@@ -32,6 +32,7 @@ module "application" {
   debug                = var.debug
   secret_key           = var.secret_key
   cors_allowed_origins = var.cors_allowed_origins
+  host_api             = var.host_api
 
   # JWT
   jwt_secret_key              = var.jwt_secret_key

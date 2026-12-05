@@ -22,6 +22,7 @@ locals {
     DEBUG                = var.debug
     SECRET_KEY           = var.secret_key
     CORS_ALLOWED_ORIGINS = jsonencode(var.cors_allowed_origins)
+    HOST_API = var.host_api
 
     # JWT
     JWT_SECRET_KEY              = var.jwt_secret_key

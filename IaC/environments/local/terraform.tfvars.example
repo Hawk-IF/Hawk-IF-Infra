@@ -3,8 +3,8 @@ project_name = "HawkIF"
 environment  = "development"
 nginx_port   = 8080
 
-backend_image_docker  = "hawkif/backend-development:0.0.1"
-frontend_image_docker = "hawkif/frontend-development:0.0.1"
+backend_image_docker  = "hawkif/backend:0.0.1"
+frontend_image_docker = "hawkif/frontend:0.0.1"
 
 # Deixe como null em produção ou informe o caminho absoluto local para hot-reloading
 backend_path_volume_hot_reloading  = null
@@ -19,6 +19,7 @@ cors_allowed_origins = [
   "http://localhost:5173",
   "http://hawkif.localhost:8080"
 ]
+host_api = "0.0.0.0" 
 
 
 

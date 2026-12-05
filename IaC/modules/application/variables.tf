@@ -62,6 +62,11 @@ variable "cors_allowed_origins" {
   type        = list(string)
 }
 
+variable "host_api" {
+  description = "Host da API"
+  type        = string
+}
+
 
 
 # --- JWT ---
